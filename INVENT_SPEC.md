@@ -1,0 +1,9 @@
+Evaluate the cat's placement within the frame and the visual balance of the composition. Score how purposeful and anchored the cat's position feels relative to the edges of the image.
+
+Consider whether the cat is positioned with a sense of rightness — as though it belongs exactly where it sits — or whether it feels accidental, adrift, or uncomfortable. A poorly placed cat may be shoved into a corner with no compositional rationale, awkwardly bisected by an edge, or marooned in a sea of irrelevant space. A well-placed cat feels anchored, as though the image would suffer if the subject were anywhere else.
+
+Assess whether the visual weight of the cat and its surroundings is distributed in a way that creates compositional equilibrium — whether through symmetry, counterbalance, or purposeful tension. An off-center cat can feel perfectly balanced if the surrounding space provides a counterweight. A centered cat can feel perfectly balanced through simplicity and directness.
+
+No placement is inherently better than another. Center placement works beautifully for direct, confrontational portraits. Off-center placement can create dynamism and narrative. A cat near an edge can feel like it is about to enter or leave the scene. The question is always whether the specific placement in this specific photograph creates a feeling of intentional rightness rather than randomness or visual unease.
+
+This evaluation is not about checking adherence to compositional rules like the rule of thirds. It is about whether the placement feels deliberate and whether the overall balance of the image feels purposeful.

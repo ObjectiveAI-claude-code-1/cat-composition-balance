@@ -1,0 +1,157 @@
+{
+  "type": "scalar.function",
+  "input_schema": {
+    "type": "object",
+    "description": "A photograph of a cat to evaluate for compositional balance — how purposeful and anchored the cat's placement feels within the frame.",
+    "properties": {
+      "photo": {
+        "type": "image",
+        "description": "A photograph containing a cat. The photograph may be any style — professional portrait, casual snapshot, tightly cropped, or wide-angle. The cat may be the sole subject or share the frame with other elements. What matters is that somewhere in the image there is a cat, and the function will evaluate the spatial relationship between the cat, its surroundings, and the edges of the frame."
+      }
+    },
+    "required": [
+      "photo"
+    ]
+  },
+  "tasks": [
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "developer",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are a photography composition expert. When shown a photograph of a cat, assess whether the cat's position within the frame feels deliberately chosen or accidental. Focus only on placement — where the cat sits relative to the edges and center of the frame. No position is inherently better than another. A centered cat, an off-center cat, a cat small and distant — any of these can feel purposeful if the composition commits to that choice. The question is whether this specific placement feels intentional."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "$jmespath": "input.photo"
+            },
+            {
+              "type": "text",
+              "text": "Does the cat's placement in this frame feel intentional?"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "The cat is placed with clear intention. Its position feels anchored and deliberate — as though the image was composed around it and would suffer if the cat were anywhere else in the frame."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The placement is acceptable but unremarkable. The cat's position doesn't feel particularly chosen, though it isn't distractingly awkward either."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The placement feels accidental. The cat appears to be drifting in the frame without compositional purpose — as though no one considered where it sat before pressing the shutter."
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "output[\"scores\"][0] * 1.0 + output[\"scores\"][1] * 0.5 + output[\"scores\"][2] * 0.0"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "$jmespath": "input.photo"
+            },
+            {
+              "type": "text",
+              "text": "Look at this photograph of a cat. Consider how the visual weight of all elements — the cat itself, surrounding objects, areas of light and dark, regions of texture and emptiness — is distributed across the frame. How balanced does the overall composition feel?"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "The image feels well-balanced. The visual weight is distributed with a sense of purpose — whether through symmetry, counterbalance, or intentional tension, the composition feels resolved and stable."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The balance is middling. Some areas of the frame carry weight that isn't quite offset by the rest, leaving the composition feeling somewhat unresolved, though not dramatically so."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The image feels unbalanced. The visual weight is distributed carelessly — the composition feels like it's tipping, with no counterweight or intentional rationale for the imbalance."
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "output[\"scores\"][0] * 1.0 + output[\"scores\"][1] * 0.5 + output[\"scores\"][2] * 0.0"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "developer",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are assessing the spatial relationship between a cat and the space surrounding it in a photograph. Consider whether the space frames and contextualizes the cat meaningfully, whether the cat has room to breathe without being lost, and whether the cat's gaze direction is honored by the available space. A tightly cropped portrait can be spatially harmonious if it feels intimate and precise. A wide shot can be spatially harmonious if the expansive space gives the cat a world to inhabit."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "$jmespath": "input.photo"
+            },
+            {
+              "type": "text",
+              "text": "How well do the cat and the surrounding space work together in this photograph?"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "The cat and the space around it are in harmony. The surrounding area frames and contextualizes the cat beautifully — the entire rectangle of the image feels unified, with the cat and the space collaborating to create a single coherent visual statement."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The spatial relationship is neither harmonious nor discordant. The space around the cat is functional but doesn't feel particularly considered or meaningful."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The cat and the surrounding space feel disconnected. The space seems like leftover area that the photographer didn't know what to do with — it neither frames nor contextualizes the cat, and the two have no meaningful relationship."
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "output[\"scores\"][0] * 1.0 + output[\"scores\"][1] * 0.5 + output[\"scores\"][2] * 0.0"
+      }
+    }
+  ],
+  "description": "Scores how purposeful and balanced a cat's placement feels within a photograph. Evaluates three qualities — whether the position feels deliberate, whether visual weight is distributed with resolution, and whether the cat and surrounding space work together — producing a 0-to-1 compositional intentionality score."
+}
